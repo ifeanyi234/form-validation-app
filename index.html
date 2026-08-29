@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Form Validation</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="page">
+      <section class="form-wrapper">
+        <div class="form-intro">
+          <span class="eyebrow">CREATE ACCOUNT</span>
+
+          <h1>Start something<br />new.</h1>
+
+          <p>
+            Create your account and join a workspace designed for focused work.
+          </p>
+        </div>
+
+        <form class="signup-form" id="signupForm" novalidate>
+          <div class="form-group">
+            <label for="name"> Full name </label>
+
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            />
+
+            <small class="error-message" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email"> Email address </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+
+            <small class="error-message" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="password"> Password </label>
+
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                id="passwordToggle"
+                aria-label="Show password"
+              >
+                Show
+              </button>
+            </div>
+
+            <small class="password-hint"> Use at least 8 characters. </small>
+
+            <small class="error-message" id="passwordError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword"> Confirm password </label>
+
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Repeat your password"
+              autocomplete="new-password"
+            />
+
+            <small class="error-message" id="confirmPasswordError"></small>
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" id="terms" name="terms" />
+
+            <span>
+              I agree to the
+              <a href="#">terms and conditions</a>.
+            </span>
+          </label>
+
+          <small class="error-message" id="termsError"></small>
+
+          <button type="submit" class="submit-button">
+            Create account
+            <span>→</span>
+          </button>
+
+          <p class="form-footer">
+            Already have an account?
+            <a href="#">Sign in</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
