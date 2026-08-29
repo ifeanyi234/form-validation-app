@@ -1,0 +1,405 @@
+/* =================================
+   RESET
+================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =================================
+   VARIABLES
+================================= */
+
+:root {
+  --background: #f3f2ee;
+  --surface: #ffffff;
+
+  --text: #171717;
+  --text-secondary: #707070;
+  --text-muted: #999999;
+
+  --border: #deddd8;
+  --border-focus: #171717;
+
+  --error: #c94a4a;
+
+  --button: #171717;
+  --button-text: #ffffff;
+
+  --radius: 8px;
+}
+
+/* =================================
+   BASE
+================================= */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+
+  background: var(--background);
+  color: var(--text);
+
+  font-family: "Inter", sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* =================================
+   PAGE
+================================= */
+
+.page {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 60px 24px;
+}
+
+/* =================================
+   FORM WRAPPER
+================================= */
+
+.form-wrapper {
+  width: min(100%, 960px);
+
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+
+  gap: 90px;
+
+  padding: 70px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--surface);
+}
+
+/* =================================
+   INTRO
+================================= */
+
+.form-intro {
+  align-self: center;
+}
+
+.eyebrow {
+  display: block;
+
+  margin-bottom: 18px;
+
+  color: var(--text-muted);
+
+  font-size: 0.68rem;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+.form-intro h1 {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+
+  font-weight: 600;
+
+  line-height: 0.98;
+
+  letter-spacing: -0.055em;
+}
+
+.form-intro p {
+  max-width: 330px;
+
+  margin-top: 24px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.9rem;
+
+  line-height: 1.7;
+}
+
+/* =================================
+   FORM
+================================= */
+
+.signup-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* =================================
+   INPUTS
+================================= */
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+  width: 100%;
+
+  height: 48px;
+
+  padding: 0 14px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+
+  outline: none;
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-size: 0.85rem;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-group input:focus {
+  border-color: var(--border-focus);
+
+  box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.07);
+}
+
+/* =================================
+   PASSWORD
+================================= */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 70px;
+}
+
+.password-toggle {
+  position: absolute;
+
+  top: 50%;
+  right: 12px;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--text-secondary);
+
+  font-size: 0.72rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+  color: var(--text);
+}
+
+.password-hint {
+  display: block;
+
+  margin-top: 7px;
+
+  color: var(--text-muted);
+
+  font-size: 0.68rem;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.error-message {
+  display: block;
+
+  min-height: 16px;
+
+  margin-top: 6px;
+
+  color: var(--error);
+
+  font-size: 0.68rem;
+}
+
+/* =================================
+   INVALID STATE
+================================= */
+
+.form-group.invalid input {
+  border-color: var(--error);
+}
+
+.form-group.invalid input:focus {
+  box-shadow: 0 0 0 3px rgba(201, 74, 74, 0.08);
+}
+
+/* =================================
+   TERMS
+================================= */
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  margin-top: 4px;
+
+  color: var(--text-secondary);
+
+  font-size: 0.72rem;
+
+  line-height: 1.5;
+
+  cursor: pointer;
+}
+
+.terms input {
+  width: 15px;
+  height: 15px;
+
+  margin-top: 1px;
+
+  accent-color: var(--button);
+
+  cursor: pointer;
+}
+
+.terms a,
+.form-footer a {
+  color: var(--text);
+
+  font-weight: 600;
+}
+
+/* =================================
+   SUBMIT
+================================= */
+
+.submit-button {
+  width: 100%;
+
+  height: 50px;
+
+  margin-top: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 20px;
+
+  border: 1px solid var(--button);
+  border-radius: var(--radius);
+
+  background: var(--button);
+  color: var(--button-text);
+
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.submit-button:hover {
+  opacity: 0.88;
+
+  transform: translateY(-1px);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.form-footer {
+  margin-top: 22px;
+
+  text-align: center;
+
+  color: var(--text-muted);
+
+  font-size: 0.7rem;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 800px) {
+  .form-wrapper {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+
+    padding: 50px;
+  }
+
+  .form-intro h1 {
+    font-size: 3.5rem;
+  }
+
+  .form-intro p {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 500px) {
+  .page {
+    padding: 20px 14px;
+  }
+
+  .form-wrapper {
+    gap: 35px;
+
+    padding: 32px 22px;
+
+    border-radius: 12px;
+  }
+
+  .form-intro h1 {
+    font-size: 2.8rem;
+  }
+
+  .form-intro p {
+    margin-top: 18px;
+  }
+}
